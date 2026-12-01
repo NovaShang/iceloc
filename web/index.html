@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iceloc — Codebase Sunburst</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand" title="iceloc">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="2"/>
+            <path d="M12 2 A10 10 0 0 1 21.5 9 L16.8 10.5 A5 5 0 0 0 12 7 Z" fill="#3B82F6"/>
+            <path d="M21.5 9 A10 10 0 0 1 15 21.5 L13.5 16.8 A5 5 0 0 0 16.8 10.5 Z" fill="#10B981"/>
+            <path d="M15 21.5 A10 10 0 0 1 2.8 16 L7.4 14 A5 5 0 0 0 13.5 16.8 Z" fill="#F59E0B"/>
+            <path d="M2.8 16 A10 10 0 0 1 12 2 L12 7 A5 5 0 0 0 7.4 14 Z" fill="#EC4899"/>
+            <circle cx="12" cy="12" r="3.2" fill="var(--surface)"/>
+          </svg>
+          <span class="brand-name">iceloc</span>
+        </div>
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb"></nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="segmented" role="group" aria-label="Color mode">
+          <button type="button" class="seg-btn is-active" data-mode="module" title="Color by top-level module (1)">Module</button>
+          <button type="button" class="seg-btn" data-mode="language" title="Color by language (2)">Language</button>
+          <button type="button" class="seg-btn" data-mode="recency" title="Color by last updated time (3)">Recency</button>
+        </div>
+
+        <button type="button" id="ignoreToggle" class="pill-toggle is-on" title="Toggle .gitignore / .ignore filtering (g)">
+          <span class="pill-switch" aria-hidden="true"><span class="pill-knob"></span></span>
+          <span class="pill-label">.gitignore</span>
+          <span id="ignoredBadge" class="pill-badge">0</span>
+        </button>
+
+        <button type="button" id="rescanBtn" class="icon-btn" title="Rescan directory (r)" aria-label="Rescan directory">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+
+        <button type="button" id="themeBtn" class="icon-btn" title="Toggle light/dark theme (t)" aria-label="Toggle theme">
+          <svg id="themeIconSun" class="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="themeIconMoon" class="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="filterbar">
+      <div id="langChips" class="lang-chips" role="group" aria-label="Filter by language"></div>
+      <div id="scanMeta" class="scan-meta"></div>
+    </div>
+
+    <main class="workspace">
+      <section class="chart-pane" aria-label="Sunburst visualization">
+        <div id="canvasStage" class="canvas-stage">
+          <canvas id="sunburstCanvas"></canvas>
+          <div id="centerHub" class="center-hub" aria-live="polite">
+            <div id="centerUpHint" class="center-up-hint">← Up</div>
+            <div id="centerTitle" class="center-title"></div>
+            <div id="centerSloc" class="center-sloc"></div>
+            <div id="centerSub" class="center-sub"></div>
+          </div>
+          <div id="chartEmpty" class="chart-empty hidden">
+            <div class="empty-title">No matching source lines</div>
+            <div class="empty-sub">Try clearing the language filter or disabling .gitignore.</div>
+          </div>
+        </div>
+        <footer id="legendBar" class="legend-bar"></footer>
+      </section>
+
+      <aside class="inspector-pane" aria-label="Directory inspector">
+        <div id="inspectorCard" class="inspector-card"></div>
+        <div class="list-header">
+          <span id="listTitle" class="list-title">Contents</span>
+          <span id="listCount" class="list-count"></span>
+        </div>
+        <div id="rankedList" class="ranked-list" role="list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="tooltip" class="tooltip hidden" role="status"></div>
+  <div id="loadingBar" class="loading-bar hidden"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "iceloc",
+  "version": "1.0.0",
+  "description": "Interactive DaisyDisk-style sunburst visualizer for code line counts and codebase structure",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "iceloc": "./bin/iceloc.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "web/",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "scripts": {
+    "start": "node bin/iceloc.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "sloc",
+    "loc",
+    "sunburst",
+    "daisydisk",
+    "codebase",
+    "visualization",
+    "cli",
+    "complexity"
+  ]
+}
